@@ -63,7 +63,7 @@ public class AutomationTest {
         int after = periplusPage.getCartCount();
         System.out.println(after);
 
-        Assert.assertTrue(after > before);
+        Assert.assertTrue(after > before, "Cart value didn't change");
     }
 
     @AfterMethod

@@ -1,6 +1,5 @@
 package com.levelyned;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class GooglePage {

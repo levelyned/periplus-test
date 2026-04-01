@@ -3,10 +3,8 @@ package com.levelyned;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
 
 import java.time.Duration;
 
@@ -21,8 +19,6 @@ public class PeriplusPage {
     private final By home = By.xpath("//a[@href='https://www.periplus.com/']");
     private final By newReleases = By.xpath("//ul[contains(@class, 'main-menu')]//a[normalize-space()='New Releases']");
     private final By firstProduct = By.xpath("(//div[contains(@class, 'product-content')]//a)[1]");
-    private final By buttonAdd = By.xpath("//button[contains(@class, 'btn-product-plus')]");
-    private final By buttonMinus = By.xpath("//button[contains(@class, 'btn-product-minus')]");
     private final By buttonCart = By.xpath("//button[contains(@class, 'btn-add-to-cart')]");
     private final By cartCount = By.xpath("//span[@id='cart_total']");
     private final By warningFlag = By.className("warning");
@@ -83,18 +79,16 @@ public class PeriplusPage {
     }
 
     public void addToCart () throws InterruptedException {
-        WebDriverWait wait = new WebDriverWait(webDriver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(webDriver, Duration.ofSeconds(20));
 
         // Choose the first product
         wait.until(ExpectedConditions.elementToBeClickable(firstProduct)).click();
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("preloader")));
 
-        // Add item quantity
-        wait.until(ExpectedConditions.elementToBeClickable(buttonAdd)).click();
-        Thread.sleep(2000);
-
         // Add to cart
-        wait.until(ExpectedConditions.elementToBeClickable(buttonCart)).click();
+        WebElement btnCart = wait.until(ExpectedConditions.elementToBeClickable(buttonCart));
+        btnCart.click();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("preloader")));
         Thread.sleep(2000);
     }
 
